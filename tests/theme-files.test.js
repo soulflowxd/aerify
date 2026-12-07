@@ -254,3 +254,36 @@ test('preview/mock.css colours match the Aero scheme in color.ini', () => {
 test('user.css does not inset #main to fake a window frame', () => {
   assert.doesNotMatch(CSS, /#main\s*\{[^}]*margin(?:-top)?\s*:/i);
 });
+
+test('play orb centres its icon and stays inside the transport capsule', () => {
+  // Encore's play button has a fixed 32px inner span. Painted as an orb, or left at its
+  // size inside a larger button, it shows as a second off-centre orb (seen live on 1.3.12).
+  // The same button renders in the player bar and in the mini player, so nothing is scoped.
+  const blocks = [...CSS.matchAll(/([^{}]*button\[data-testid="control-button-playpause"\][^{}]*)\{([^}]*)\}/g)];
+  assert.ok(blocks.length > 0, 'missing the play button rules');
+  for (const [, , body] of blocks) {
+    assert.doesNotMatch(body, /margin[^:;]*:[^;]*-\d/, 'a negative margin pushes the orb out of the capsule');
+  }
+  const own = blocks.find(([, sel]) => sel.trim() === 'button[data-testid="control-button-playpause"]');
+  assert.ok(own, 'missing the unscoped play button rule');
+  assert.match(own[2], /place-items:\s*center/);
+  const inner = blocks.find(([, sel]) => sel.trim() === 'button[data-testid="control-button-playpause"] > span');
+  assert.ok(inner, 'missing the unscoped rule that resets Encore\'s inner span');
+  assert.match(inner[2], /background:\s*transparent/);
+  assert.match(inner[2], /width:\s*100%/);
+  assert.match(inner[2], /height:\s*100%/);
+  // Every rule that paints or animates a primary button's inner span must skip the play button.
+  const spanRules = [...CSS.matchAll(/([^{}]*button\[data-encore-id="buttonPrimary"\][^{}]*>\s*span[^{}]*)\{/g)].map((m) => m[1].trim());
+  assert.ok(spanRules.length > 0, 'expected the card play-orb rules');
+  for (const sel of spanRules) {
+    assert.match(sel, /:not\(\[data-testid="control-button-playpause"\]\)/, `${sel} also paints the play button's inner span`);
+  }
+});
+
+test('selected filter chips show the orb, not Encore\'s white inner fill', () => {
+  // Encore's legacy chip puts its fill (white when selected) on an inner span.
+  const rule = CSS.match(/\[data-encore-id="chip"\]\s*>\s*\[class\*="legacy-chip__inner"\]\s*\{([^}]*)\}/);
+  assert.ok(rule, 'missing the rule that clears the chip\'s inner fill');
+  assert.match(rule[1], /background:\s*transparent/);
+  assert.match(CSS, /\[data-encore-id="chip"\]\[aria-checked="true"\]/, 'selected chips use aria-checked');
+});

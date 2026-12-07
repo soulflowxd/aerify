@@ -65,6 +65,8 @@
 
   --aero-radius: 8px;
   --aero-radius-tile: 4px;
+  /* Spotify\'s Home sections sit 40px in from the panel edge; the greeting lines up with them. */
+  --aero-content-inset: 40px;
   --aero-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -336,19 +338,26 @@ body {
 
 [data-encore-id="chip"]:hover { background: var(--aero-tile-hover); }
 
+/* Encore's legacy chip paints its fill (white when selected) on an inner span. Encore lives in a
+   cascade layer, so this unlayered rule wins and the button's glass or orb shows through. */
+[data-encore-id="chip"] > [class*="legacy-chip__inner"] {
+  background: transparent;
+  color: inherit;
+}
+
 [data-encore-id="chip"][aria-checked="true"],
 [data-encore-id="chip"][aria-pressed="true"],
 [data-encore-id="chip"][aria-selected="true"] {
   background: var(--aero-orb);
   border-color: rgba(var(--spice-rgb-button-rim), 0.7);
-  color: #03140b;
+  color: var(--aero-ink-on-green);
 }
 
 /* ---------- 8. Home: greeting, shortcut tiles, cards ---------- */
 
 .aerify-greeting {
   margin: 0;
-  padding: 24px 24px 8px;
+  padding: 24px var(--aero-content-inset) 8px;
   font: 700 28px/1.2 var(--aero-font);
   color: #fff;
   text-shadow: 0 0 8px rgba(255, 255, 255, 0.35), 0 1px 2px rgba(0, 0, 0, 0.6);
@@ -401,8 +410,9 @@ body {
 [data-encore-id="cardTitle"] { color: #fff; }
 [data-encore-id="cardSubtitle"] { color: rgb(var(--spice-rgb-subtext)); }
 
-/* Green play orbs on cards, tiles and page headers. */
-button[data-encore-id="buttonPrimary"] > span {
+/* Green play orbs on cards, tiles and page headers. The transport play button is excluded:
+   it draws its orb on the button itself (section 10), in the player bar and the mini player. */
+button[data-encore-id="buttonPrimary"]:not([data-testid="control-button-playpause"]) > span {
   background: var(--aero-orb);
   box-shadow: var(--aero-orb-shadow);
   color: var(--aero-ink-on-green);
@@ -413,8 +423,8 @@ button[data-encore-id="buttonPrimary"] svg {
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6));
 }
 
-button[data-encore-id="buttonPrimary"]:hover > span { filter: brightness(1.1) saturate(1.1); }
-button[data-encore-id="buttonPrimary"]:active > span { transform: scale(0.97); }
+button[data-encore-id="buttonPrimary"]:not([data-testid="control-button-playpause"]):hover > span { filter: brightness(1.1) saturate(1.1); }
+button[data-encore-id="buttonPrimary"]:not([data-testid="control-button-playpause"]):active > span { transform: scale(0.97); }
 
 /* ---------- 9. Right panel (Now Playing view) ---------- */
 
@@ -458,21 +468,40 @@ aside[data-testid="now-playing-bar"] > * { background: transparent; }
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6));
 }
 
-/* Big green play orb. */
+/* Big green play orb. The orb is drawn on the button itself; Encore's inner span is
+   cleared and stretched so the icon sits in the exact centre and stays inside the capsule. */
 button[data-testid="control-button-playpause"] {
-  width: 48px;
-  height: 48px;
-  min-width: 48px;
-  margin-block: -8px;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  padding: 0;
+  margin: 0;
   border: 1px solid rgba(var(--spice-rgb-button-rim), 0.8);
   border-radius: 50%;
   background: var(--aero-orb);
-  box-shadow: var(--aero-orb-shadow), 0 0 0 4px rgba(0, 0, 0, 0.35), 0 0 0 5px rgba(255, 255, 255, 0.12);
+  box-shadow: var(--aero-orb-shadow), 0 0 0 2px rgba(0, 0, 0, 0.35), 0 0 0 3px rgba(255, 255, 255, 0.12);
   color: #fff;
   transition: filter 160ms var(--aero-ease), transform 120ms var(--aero-ease);
 }
 
-button[data-testid="control-button-playpause"] > * { background: transparent; }
+button[data-testid="control-button-playpause"] > span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-block-size: 0;
+  min-inline-size: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+button[data-testid="control-button-playpause"] > span > * {
+  display: grid;
+  place-items: center;
+}
 
 button[data-testid="control-button-playpause"] svg {
   width: 20px;

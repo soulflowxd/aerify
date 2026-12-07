@@ -52,7 +52,11 @@ svg { width: 16px; height: 16px; fill: currentColor; stroke: currentColor; strok
 .mock-library { display: flex; flex-direction: column; gap: 8px; padding: 16px 8px; min-height: 0; overflow: auto; }
 .mock-library__title { font-weight: 700; padding: 0 8px; }
 .mock-chips { display: flex; gap: 8px; padding: 0 8px; }
-.mock-chips [data-encore-id="chip"] { padding: 4px 16px; border-radius: 16px; font-size: 13px; }
+.mock-chips [data-encore-id="chip"] { padding: 0; border-radius: 16px; font-size: 13px; }
+/* Mirrors Encore's legacy chip: the fill sits on an inner span, white when selected.
+   The class names contain "legacy-chip__inner" like Spotify's, so user.css targets them the same way. */
+.mock-legacy-chip__inner { display: inline-flex; padding: 4px 16px; border-radius: 16px; background-color: rgba(255, 255, 255, 0.07); color: #fff; }
+.mock-legacy-chip__inner--selected { background-color: #fff; color: #000; }
 .mock-rows { display: flex; flex-direction: column; }
 .mock-rows [role="row"] { display: flex; gap: 8px; align-items: center; padding: 8px; min-width: 0; }
 .mock-rows [role="row"] > span:last-child { display: flex; flex-direction: column; min-width: 0; }
@@ -63,19 +67,19 @@ svg { width: 16px; height: 16px; fill: currentColor; stroke: currentColor; strok
 .mock-mainwrap { grid-area: main; min-height: 0; display: flex; }
 .main-view-container { flex: 1; overflow: auto; }
 .mock-home { padding-bottom: 24px; }
-.mock-home .mock-chips { padding: 8px 24px 16px; }
-.mock-shortcuts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 24px; }
+.mock-home .mock-chips { padding: 8px var(--aero-content-inset) 16px; }
+.mock-shortcuts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 var(--aero-content-inset); }
 .mock-shortcut { position: relative; display: flex; align-items: center; gap: 16px; height: 56px; font-weight: 700; }
 .mock-shortcut .art { width: 56px; height: 56px; }
 .mock-shortcut [data-testid="shortcut-background"] { position: absolute; inset: 0; }
-.mock-home h2 { margin: 24px 24px 16px; font-size: 22px; }
-.mock-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; padding: 0 24px; }
+.mock-home h2 { margin: 24px var(--aero-content-inset) 16px; font-size: 22px; }
+.mock-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; padding: 0 var(--aero-content-inset); }
 [data-encore-id="card"] { position: relative; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
 [data-encore-id="cardImage"] { aspect-ratio: 1; width: 100%; margin-bottom: 8px; }
 [data-encore-id="cardTitle"] { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 [data-encore-id="cardSubtitle"] { font-size: 13px; }
 [data-encore-id="card"] [data-encore-id="buttonPrimary"] { position: absolute; right: 16px; top: 112px; }
-[data-encore-id="buttonPrimary"] > span { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; }
+[data-encore-id="card"] [data-encore-id="buttonPrimary"] > span { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; }
 
 #Desktop_PanelContainer_Id { grid-area: right; }
 .mock-panel { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
@@ -88,8 +92,11 @@ svg { width: 16px; height: 16px; fill: currentColor; stroke: currentColor; strok
 .mock-npb__art { width: 56px; height: 56px; }
 .mock-npb__center { justify-self: center; width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 4px; }
 .mock-npb__buttons { display: flex; justify-content: center; align-items: center; gap: 16px; }
-.mock-npb__buttons button { width: 32px; height: 32px; display: grid; place-items: center; }
-[data-testid="control-button-playpause"] span { display: grid; place-items: center; }
+.mock-npb__buttons button:not([data-encore-id]) { width: 32px; height: 32px; display: grid; place-items: center; }
+/* Mirrors Encore's icon-only Button: a fixed 32px inner span, not stretched to the button. */
+[data-encore-id="buttonPrimary"] { display: inline-block; text-align: center; }
+.mock-encore-inner { display: flex; align-items: center; justify-content: center; inline-size: 32px; block-size: 32px; min-block-size: 32px; border-radius: 50%; }
+.mock-encore-icon { display: flex; }
 .mock-npb__bar { display: flex; align-items: center; gap: 8px; font-size: 12px; }
 .mock-progress { flex: 1; height: 16px; position: relative; }
 [data-testid="progress-bar"] { position: absolute; inset: 0; }

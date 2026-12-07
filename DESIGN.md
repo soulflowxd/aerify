@@ -30,13 +30,13 @@ Spotify's desktop app reimagined as a Windows 7 Aero program: emerald glass pane
 - **Glass panel:** tinted fill at 68% opacity with a faint top sheen and no backdrop blur (only the sticky page header blurs), 1px white border at 22% alpha, a bright inset top edge and a soft drop shadow. Radius 8px.
 - **Tile:** the WMP split gloss, a bright upper half that breaks hard at 45%. Radius 4px; cards 6px.
 - **Orb:** a green sphere with an elliptical white highlight on top, a soft glow at the bottom, a dark green rim and an outer glow. Used for back/forward, sidebar icons, chips that are on, card play buttons and the main play button.
-- **Transport capsule:** a near-black glass pill with split gloss that holds the playback controls and progress bar. The play orb is 48px with a dark ring.
+- **Transport capsule:** a near-black glass pill with split gloss that holds the playback controls and progress bar. The play orb is 40px with a 2px dark ring and a 1px light ring, and stays inside the capsule.
 
 ## Layout
 
 - Spotify's native window controls and layout grid stay in place. Panels sit 8px apart.
 - The sidebar shortcut panel sits above the library. When the library is collapsed it becomes a column of icon orbs.
-- The Home greeting sits above the filter chips.
+- The Home greeting sits at the top of Home's content, above the shortcut tiles (Spotify keeps the filter chips above it).
 
 ## Motion
 
