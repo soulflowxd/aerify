@@ -1,16 +1,25 @@
 # Aerify
 
-Aerify is a dark Windows Media Player and Windows 7 Aero inspired Spicetify theme. It uses WMPotify's source-level control and layout patterns to style Spotify's main window with a graphite content surface, charcoal sidebar, black transport, cyan highlights, and a green play control. Spotify's navigation and playback behavior stay in place. The theme uses Spotify's native window shell; it draws no outer border, fake title bar, or replacement window buttons.
+Aerify is a [Spicetify](https://spicetify.app) theme that gives the Spotify desktop app a Windows 7 Aero / Windows Media Player look: emerald glass panels over a bokeh backdrop, glossy green orbs for navigation and play, a Windows Media Player style transport capsule, and a shortcut panel at the top of the sidebar.
 
-![Aerify running in Spotify at compact window width](preview/aerify-live-2026-10-31.png)
+Spotify keeps its own navigation, playback and window controls. The theme repaints the window and adds a few read-only helpers.
 
-This is an actual Spotify window captured on October 31, 2026. The library was collapsed and playback was on the user's phone when captured.
+## What it changes
+
+- **Glass panels.** The library, main view and right panel become frosted emerald glass with bright top edges.
+- **Sidebar shortcuts.** Home, Search, Your Library, Create playlist and Liked Songs appear as glossy buttons above your library. They use Spotify's own navigation, show which page you are on, and shrink to icons when the library is collapsed.
+- **Greeting.** Home shows "Good morning / afternoon / evening" again, in Spotify's own language.
+- **Transport.** Spotify's playback controls sit in a dark glass capsule with a large green play orb, a recessed progress track and a glossy handle.
+- **Tiles and cards.** Home shortcuts, cards, chips and menus get beveled glass styling.
+- **Accessibility.** Keyboard focus stays visible. Reduced motion turns off transitions. Reduced transparency switches to solid panels, and Windows high-contrast mode is respected.
 
 ## Install
 
 1. Install [Spotify desktop and Spicetify](https://spicetify.app/docs/getting-started/).
-2. Copy this repository into your Spicetify `Themes` folder as `Aerify`. On Windows, use `%appdata%\spicetify\Themes\Aerify`; on macOS or Linux, use `~/.config/spicetify/Themes/Aerify`.
-3. Enable the theme and its small queue card script:
+2. Put this repository in your Spicetify `Themes` folder as `Aerify`:
+   - Windows: `%appdata%\spicetify\Themes\Aerify`
+   - macOS and Linux: `~/.config/spicetify/Themes/Aerify`
+3. Turn the theme on:
 
    ```sh
    spicetify config current_theme Aerify color_scheme Aero
@@ -18,21 +27,29 @@ This is an actual Spotify window captured on October 31, 2026. The library was c
    spicetify apply
    ```
 
-`Aero Blue` is an alternate scheme: run `spicetify config color_scheme "Aero Blue"` and apply again.
+Use `spicetify config color_scheme "Aero Night"` for a darker variant, then `spicetify apply` again.
 
-## Up next
+If Spotify shows "Something went wrong" after a Spotify update, run `spicetify backup apply`.
 
-A separate card above the bottom-left player appears when a next song is known. It checks Spotify's queue and player state, then the visible Now Playing panel if needed. It disappears when no next song can be identified. The script reads local state, updates on song changes and infrequently while the window is visible, and never starts playback or makes network requests.
+## Compatibility
+
+Aerify targets Spotify 1.3.x. That version hashes most of its class names, so the theme selects elements by stable IDs, `data-testid`, `data-encore-id` and ARIA labels, and `theme.js` adds `aerify-*` classes where Spotify offers nothing stable. A Spotify update can still move things; please open an issue with your Spotify version if something looks off.
 
 ## Development
 
-- `color.ini` defines the Spicetify color schemes.
-- `user.css` styles Spotify's main window.
-- `theme.js` renders only the conditional Up next card.
-- A live Spotify screenshot is the visual reference for each completed design pass. Earlier captures show earlier versions.
+- `color.ini`: colour schemes (`Aero`, `Aero Night`).
+- `user.css`: all styling.
+- `theme.js`: sidebar shortcuts, greeting and helper classes. It never changes playback and makes no network requests.
+- `preview/index.html`: a mock page with Spotify's layout hooks for checking styles in a browser. Serve the repository root (for example `python -m http.server`) and open `/preview/`. The preview is a stand-in, not Spotify itself.
 
-Check `theme.js` with `node --check theme.js`, run the queue tests with `node --test tests/queue-glance.test.js`, and inspect the applied theme in Spotify. A real screenshot is needed to verify visual changes.
+Run the checks with:
 
-## Credits and license
+```sh
+npm test
+```
 
-Aerify takes visual direction and a source foundation from Windows Media Player and [WMPotify](https://github.com/Ingan121/WMPotify). The upstream SCSS used for this rebuild is preserved in `upstream/WMPotify/`; `user.css` adapts its Aero controls, panels, and transport styling under the MIT license. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the copyright notice and source links. Aerify does not include WMPotify's image resources or application code.
+They cover the helper logic, colour contrast in both schemes, spacing values, required selectors, and the script's no-network/no-playback rule.
+
+## Credits
+
+The look is inspired by Windows 7 Aero, Windows Media Player 11 and [WMPotify](https://github.com/Ingan121/WMPotify) by Ingan121. Aerify's code is written from scratch and includes no WMPotify code or image assets.

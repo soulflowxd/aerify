@@ -2,25 +2,25 @@
 
 ## Project
 
-Aerify is a dark Windows Media Player / Windows 7 Aero inspired Spicetify theme for Spotify's main window. Keep Spotify's navigation, playback behavior, and accessibility intact. `color.ini` defines schemes, `user.css` paints the main window, and `theme.js` displays the conditional bottom-left Up next card. Build the main-window look from WMPotify's SCSS patterns adapted to current Spotify selectors.
+Aerify is a Spicetify theme that styles Spotify's desktop app as Windows 7 Aero / Windows Media Player: emerald glass, bokeh backdrop, glossy green orbs and a WMP transport capsule. `color.ini` holds the schemes, `user.css` all styling, and `theme.js` the sidebar shortcut panel, Home greeting and `aerify-*` helper classes. See `DESIGN.md` for the visual rules.
 
-## Design boundaries
+## Rules
 
-- Follow `DESIGN.md` and the supplied Aero reference, with the latest graphite main-window direction. Use graphite content, a charcoal-blue sidebar, black transport, restrained cyan accents on existing controls, compact beveled tiles, and a green play control. Do not return to the earlier emerald wash.
-- Keep Spotify's native window shell. Do not draw a simulated outer border, fake title bar, or replacement window controls.
-- Treat earlier captures and concepts as historical references. Never describe one as a live screenshot of the current source.
-- Prefer stable `data-testid`, ARIA, and Spicetify variables over generated Spotify CSS module classes. Confirm new selectors against the installed Spotify version when possible.
-- Keep visible keyboard focus, readable text, reduced-motion behavior, and solid-color fallbacks for reduced transparency.
-- Keep any substantial WMPotify CSS adaptations attributed with its MIT notice in `THIRD_PARTY_NOTICES.md`. Do not copy WMPotify's image resources or application code.
+- Keep Spotify's navigation, playback and native window controls. Do not draw a fake title bar or window frame.
+- Spotify 1.3.x hashes most class names. Select by IDs (`#global-nav-bar`, `#Desktop_LeftSidebar_Id`, `#Desktop_PanelContainer_Id`), `data-testid`, `data-encore-id`, ARIA, or an `aerify-*` class added by `theme.js`. Never use hashed classes; the tests reject them.
+- Some `data-testid` attributes are stripped in Spicetify-patched builds (for example the back/forward buttons). Find those elements in `theme.js` through Spotify's locale strings (`Spicetify.Locale.get`) and tag them.
+- `theme.js` must never start, pause or change playback, use storage, or make network requests.
+- Spacing (padding, margin, gap) uses 0, 4 or multiples of 8 px.
+- Keep visible focus, reduced-motion, reduced-transparency and forced-colors support.
+- Do not copy WMPotify code or image assets. It is a visual reference only.
 
 ## Testing
 
-- Do not start or pause music merely to test the theme. Use existing paused or static UI state when possible.
-- `node --check theme.js` checks script syntax; `node --test tests/queue-glance.test.js` checks queue-card behavior.
-- `spicetify apply` checks installation. Inspect the actual Spotify main window when the desktop is available and label unverified visuals honestly.
-- Preserve the user's Spicetify configuration when making local changes.
+- `npm test` runs the Node test suite (no dependencies).
+- `preview/index.html` is a mock of Spotify's layout hooks for visual checks; serve the repo root and open `/preview/`. Say clearly that it is a mock when reporting.
+- `spicetify apply` installs the theme. Check the real Spotify window before calling a visual change done, and say which parts were only checked in the preview.
+- Do not start or pause music to test the theme. Preserve the user's Spicetify configuration.
 
 ## Publishing
 
-- Push to `yumi-env/aerify` using the **soulflowxd** GitHub account. Do not use `yumi-env` credentials unless the user explicitly changes this instruction.
-- Verify remote files after a push and report which parts were actually tested.
+- The repository is `github.com/soulflowxd/aerify`. Push only when the owner asks.

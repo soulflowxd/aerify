@@ -1,8 +1,0 @@
-# nonfree
-theme/src/resources
-theme/dist
-
-# unknown licenses
-CustomApps/wmpvis/src/spadapter.js
-CustomApps/wmpvis/src/butterchurn/adaptor.js
-CustomApps/wmpvis/dist

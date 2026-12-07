@@ -1,0 +1,108 @@
+/* Stand-in for Spotify's own layout and Spicetify's generated colours (Aero scheme).
+   Only for preview/index.html; never shipped to Spotify. */
+
+:root {
+  --spice-text: #ffffff; --spice-rgb-text: 255,255,255;
+  --spice-subtext: #c3e3cf; --spice-rgb-subtext: 195,227,207;
+  --spice-main: #0b3a27; --spice-rgb-main: 11,58,39;
+  --spice-highlight: #17583c; --spice-rgb-highlight: 23,88,60;
+  --spice-sidebar: #0e4630; --spice-rgb-sidebar: 14,70,48;
+  --spice-player: #06241a; --spice-rgb-player: 6,36,26;
+  --spice-card: #135238; --spice-rgb-card: 19,82,56;
+  --spice-shadow: #021209; --spice-rgb-shadow: 2,18,9;
+  --spice-selected-row: #1f6b45; --spice-rgb-selected-row: 31,107,69;
+  --spice-button: #2fcf6c; --spice-rgb-button: 47,207,108;
+  --spice-button-active: #5ee892; --spice-rgb-button-active: 94,232,146;
+  --spice-button-deep: #1a9a4a; --spice-rgb-button-deep: 26,154,74;
+  --spice-button-rim: #00321a; --spice-rgb-button-rim: 0,50,26;
+  --spice-button-disabled: #5e8070; --spice-rgb-button-disabled: 94,128,112;
+  --spice-tab-active: #1f7a50; --spice-rgb-tab-active: 31,122,80;
+  --spice-notification: #1f7a50; --spice-rgb-notification: 31,122,80;
+  --spice-notification-error: #d8473b; --spice-rgb-notification-error: 216,71,59;
+  --spice-misc: #9cf0c0; --spice-rgb-misc: 156,240,192;
+  --spice-backdrop-top: #1fae63; --spice-rgb-backdrop-top: 31,174,99;
+  --spice-backdrop-mid: #11733f; --spice-rgb-backdrop-mid: 17,115,63;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; color: var(--text-base, #fff); font-size: 14px; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+p { margin: 0; }
+svg { width: 16px; height: 16px; fill: currentColor; stroke: currentColor; stroke-width: 0; }
+.mock-npb__buttons svg path[d*="M2 4"], .mock-npb__buttons svg path[d*="M3 6"], .mock-nav__history path, .mock-npb__right path[d*="a4"] { fill: none; stroke-width: 1.6; }
+
+#main { height: 100%; }
+.mock-root {
+  height: 100%;
+  display: grid;
+  grid-template: "nav nav nav" 56px "left main right" 1fr "npb npb npb" 80px / 280px 1fr 280px;
+  gap: var(--panel-gap, 8px);
+  padding: 0 8px;
+}
+
+.mock-nav { grid-area: nav; display: flex; align-items: center; gap: 16px; padding: 0 152px 0 16px; }
+.mock-nav__history { display: flex; gap: 8px; }
+.mock-nav__center { flex: 1; display: flex; justify-content: center; align-items: center; gap: 8px; }
+.mock-round { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; }
+.mock-nav form input { width: 360px; height: 40px; border-radius: 24px; padding: 0 16px; font: inherit; }
+.mock-user { display: flex; align-items: center; gap: 8px; padding: 4px 16px 4px 4px; border-radius: 24px; font-weight: 600; }
+.mock-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #f6c177, #b4637a); }
+
+#Desktop_LeftSidebar_Id { grid-area: left; }
+.mock-library { display: flex; flex-direction: column; gap: 8px; padding: 16px 8px; min-height: 0; overflow: auto; }
+.mock-library__title { font-weight: 700; padding: 0 8px; }
+.mock-chips { display: flex; gap: 8px; padding: 0 8px; }
+.mock-chips [data-encore-id="chip"] { padding: 4px 16px; border-radius: 16px; font-size: 13px; }
+.mock-rows { display: flex; flex-direction: column; }
+.mock-rows [role="row"] { display: flex; gap: 8px; align-items: center; padding: 8px; min-width: 0; }
+.mock-rows [role="row"] > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.mock-rows b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mock-rows small { color: var(--text-subdued); }
+.mock-rows .art { width: 40px; height: 40px; flex: none; border-radius: 4px; }
+
+.mock-mainwrap { grid-area: main; min-height: 0; display: flex; }
+.main-view-container { flex: 1; overflow: auto; }
+.mock-home { padding-bottom: 24px; }
+.mock-home .mock-chips { padding: 8px 24px 16px; }
+.mock-shortcuts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 24px; }
+.mock-shortcut { position: relative; display: flex; align-items: center; gap: 16px; height: 56px; font-weight: 700; }
+.mock-shortcut .art { width: 56px; height: 56px; }
+.mock-shortcut [data-testid="shortcut-background"] { position: absolute; inset: 0; }
+.mock-home h2 { margin: 24px 24px 16px; font-size: 22px; }
+.mock-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; padding: 0 24px; }
+[data-encore-id="card"] { position: relative; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+[data-encore-id="cardImage"] { aspect-ratio: 1; width: 100%; margin-bottom: 8px; }
+[data-encore-id="cardTitle"] { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[data-encore-id="cardSubtitle"] { font-size: 13px; }
+[data-encore-id="card"] [data-encore-id="buttonPrimary"] { position: absolute; right: 16px; top: 112px; }
+[data-encore-id="buttonPrimary"] > span { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; }
+
+#Desktop_PanelContainer_Id { grid-area: right; }
+.mock-panel { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+.mock-artist__img { aspect-ratio: 1; width: 100%; margin-bottom: 8px; }
+
+.mock-npb { grid-area: npb; display: grid; grid-template-columns: 1fr minmax(360px, 2fr) 1fr; align-items: center; padding: 0 16px; margin: 0 -8px; }
+.mock-npb__left { display: flex; align-items: center; gap: 16px; }
+.mock-npb__left > span:last-child { display: flex; flex-direction: column; }
+.mock-npb__left small { color: var(--text-subdued); }
+.mock-npb__art { width: 56px; height: 56px; }
+.mock-npb__center { justify-self: center; width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 4px; }
+.mock-npb__buttons { display: flex; justify-content: center; align-items: center; gap: 16px; }
+.mock-npb__buttons button { width: 32px; height: 32px; display: grid; place-items: center; }
+[data-testid="control-button-playpause"] span { display: grid; place-items: center; }
+.mock-npb__bar { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.mock-progress { flex: 1; height: 16px; position: relative; }
+[data-testid="progress-bar"] { position: absolute; inset: 0; }
+.mock-progress__bg { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); height: var(--progress-bar-height, 4px); background: var(--bg-color); overflow: hidden; border-radius: 4px; }
+.mock-progress__fill { height: 100%; width: var(--progress-bar-transform); background: var(--fg-color); }
+.mock-progress__handle { position: absolute; top: 50%; left: var(--progress-bar-transform); transform: translateY(-50%); border-radius: 50%; }
+.mock-npb__right { justify-self: end; display: flex; align-items: center; gap: 8px; width: 200px; }
+
+.art { display: block; border-radius: 4px; }
+.a1 { background: linear-gradient(135deg, #1f2a44, #ff7a59); }
+.a2 { background: linear-gradient(135deg, #f8b4d9, #6a4c93); }
+.a3 { background: linear-gradient(135deg, #f4d35e, #ee964b 50%, #0d3b66); }
+.a4 { background: linear-gradient(160deg, #3a3a3a, #9a9a9a 60%, #1c1c1c); }
+.a5 { background: linear-gradient(135deg, #2ec4b6, #011627); }
+.a6 { background: linear-gradient(135deg, #ffbe0b, #fb5607 45%, #3a0ca3); }
+.a7 { background: linear-gradient(135deg, #e63946, #1d3557); }

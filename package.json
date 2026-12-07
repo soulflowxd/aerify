@@ -1,0 +1,8 @@
+{
+  "name": "aerify",
+  "private": true,
+  "description": "Aerify: a Windows 7 Aero / Windows Media Player theme for Spotify (Spicetify). Tests use Node's built-in runner only.",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

@@ -2,25 +2,49 @@
 
 ## Intent
 
-Give Spotify's main window the tactile depth of a dark Windows Media Player and Windows 7 Aero interface. Start from WMPotify's source-level control and layout patterns, then adapt them to Spotify's current DOM without replacing navigation or playback. Keep Spotify's native window shell. The supplied Aero Spotify composite informs the glass and control details; the current direction is graphite rather than emerald and has no simulated outer border or title bar.
+Spotify's desktop app reimagined as a Windows 7 Aero program: emerald glass panels floating over a luminous green backdrop, glossy controls in the style of Windows Media Player 11, and album art as the main source of colour.
 
-## Color
+## Colour
 
-`color.ini` is the source for Spicetify's semantic schemes. The default `Aero` scheme uses graphite content (`#222222`), a charcoal-blue sidebar (`#20282E`), a near-black player (`#101010`), cool light text (`#E0E4EC`), a cyan accent (`#50B5D0`), and a green primary action (`#1CAB79`). Cyan belongs on controls, selected states, and small glass reflections; it does not tint the whole content surface. `Aero Blue` is a separate cooler scheme.
+`color.ini` is the source of truth. `user.css` reads it through `--spice-*` and `--spice-rgb-*` variables.
 
-## Geometry and material
+| Role | Aero | Use |
+| --- | --- | --- |
+| `main` | `#0B3A27` | Glass tint, menus |
+| `card` | `#135238` | Tiles and cards |
+| `player` | `#06241A` | Transport bar |
+| `button` | `#2FCF6C` | Orbs, progress fill |
+| `button-active` | `#5EE892` | Orb highlight, active states |
+| `button-deep` | `#1A9A4A` | Orb body, pressed green |
+| `button-rim` | `#00321A` | Orb rim and bottom shade |
+| `shadow` | `#021209` | Text on green buttons |
+| `misc` | `#9CF0C0` | Glows, selected borders |
+| `backdrop-top` / `backdrop-mid` | `#1FAE63` / `#11733F` | Window backdrop gradient |
+| `text` / `subtext` | `#FFFFFF` / `#C3E3CF` | Text |
 
-- Native shell: retain Spotify's real title bar and window controls. Do not draw a full-window border, fake title strip, or replacement controls with `body` pseudo-elements.
-- Main content: layered graphite and charcoal surfaces. Let album art provide the strongest color.
-- Cards: compact rectangles with fine pale borders, subtle inset highlights, and enough contrast for text.
-- Controls: WMP11 inspired split-gloss bevels with clear normal, hover, pressed, disabled, and keyboard-focus states.
-- Transport: continuous dark deck, a raised green play control, compact secondary controls, and a recessed progress track.
-- Up next: a separate small card above the bottom-left transport area, present only when the next song is known. It should not obscure player controls.
+`Aero Night` is a darker variant with the same roles. The tests check that text and subtext stay at 4.5:1 or better against `main`, `sidebar`, `player`, `selected-row` and glass composited over the bright backdrop, and that dark `shadow` text keeps 4.5:1 on `button` and `button-deep`.
 
-## Interaction and accessibility
+## Materials
 
-Spotify owns navigation and playback. Aerify changes paint and adds the read-only Up next card. Segoe UI is the first-choice font on Windows, with system fallbacks elsewhere. Text must stay readable over glass, focus must be visible, reduced motion must remove decorative transitions, and reduced transparency must keep opaque surfaces.
+- **Backdrop:** a diagonal emerald gradient with soft light streaks and bokeh circles, fixed behind the whole window.
+- **Glass panel:** tinted fill at 68% opacity with a faint top sheen and no backdrop blur (only the sticky page header blurs), 1px white border at 22% alpha, a bright inset top edge and a soft drop shadow. Radius 8px.
+- **Tile:** the WMP split gloss, a bright upper half that breaks hard at 45%. Radius 4px; cards 6px.
+- **Orb:** a green sphere with an elliptical white highlight on top, a soft glow at the bottom, a dark green rim and an outer glow. Used for back/forward, sidebar icons, chips that are on, card play buttons and the main play button.
+- **Transport capsule:** a near-black glass pill with split gloss that holds the playback controls and progress bar. The play orb is 48px with a dark ring.
 
-## Source and verification
+## Layout
 
-WMPotify's SCSS is the source foundation for WMP11 control proportions, split-gloss states, compact panes, and transport geometry. Aerify adapts these patterns to current Spotify selectors under the MIT notice in `THIRD_PARTY_NOTICES.md`; it does not include WMPotify's image assets or application code. Verify the final main-window appearance in a live Spotify screenshot. Older captures and concepts are historical references, not evidence of the current theme.
+- Spotify's native window controls and layout grid stay in place. Panels sit 8px apart.
+- The sidebar shortcut panel sits above the library. When the library is collapsed it becomes a column of icon orbs.
+- The Home greeting sits above the filter chips.
+
+## Motion
+
+Hover and press changes use short (120–160ms) ease-out transitions. Pressed controls scale to 0.97. Reduced motion removes transitions.
+
+## Accessibility
+
+- 2px light-green focus outline on every focusable element.
+- Reduced transparency: solid panels, no blur, no backdrop image.
+- Forced colours: system colours, no shadows or blur.
+- The shortcut buttons have text labels (hidden visually only when collapsed) and `aria-current="page"` for the current page.
